@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Visual de Diagramas & Guía ELI5 | OncoPath AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-elevated: #1a2234;
+      --surface-border: #232d42;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --accent: #f43f5e;
+      --accent-glow: rgba(244, 63, 94, 0.25);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.2);
+      --amber: #f59e0b;
+      --indigo: #6366f1;
+      --rose-light: #fda4af;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 80px;
+      overflow-x: hidden;
+    }
+
+    /* Subtle background grid pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top bar */
+    header.top-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--surface-border);
+      z-index: 100;
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--surface-border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--surface-elevated);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 60px 0 30px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: var(--rose-light);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 32px;
+    }
+
+    /* Quick jump pills */
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 50px;
+    }
+
+    .jump-pill {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--surface-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .jump-pill:hover {
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    /* Diagram Section Card */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.3s ease;
+      scroll-margin-top: 90px;
+    }
+
+    .diagram-card:hover {
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .card-title-group h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title-group p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tag-section {
+      background: var(--surface-elevated);
+      border: 1px solid var(--surface-border);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Two column layout: Interactive visual + Explanation */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .diagram-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual-panel {
+      background: var(--bg);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-btn-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .ctrl-btn:hover:not(.active) {
+      color: var(--text-main);
+      background: var(--surface-elevated);
+    }
+
+    .svg-container {
+      width: 100%;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Explanation panel with tabs */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .callout-eli5 {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-left: 4px solid var(--emerald);
+    }
+
+    .callout-eli5 strong {
+      color: var(--emerald);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .callout-how-to {
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-left: 4px solid var(--indigo);
+    }
+
+    .callout-how-to strong {
+      color: #818cf8;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .callout-why-matters {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-why-matters strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Interactive confusion matrix table */
+    .cm-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .cm-table th, .cm-table td {
+      padding: 12px;
+      border: 1px solid var(--surface-border);
+    }
+
+    .cm-header {
+      background: var(--surface-elevated);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .cm-cell-tn {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .cm-cell-tp {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .cm-cell-fp {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .cm-cell-fn {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fb7185;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .cm-sub {
+      font-size: 10px;
+      display: block;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* Slider interactive */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .slider-label span.val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-border);
+      border-radius: 999px;
+      outline: none;
+      accent-color: var(--accent);
+    }
+
+    /* Footer */
+    footer.page-footer {
+      text-align: center;
+      padding: 40px 0 20px;
+      border-top: 1px solid var(--surface-border);
+      color: var(--text-subtle);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-logo">OP</div>
+        <div class="brand-title">OncoPath <span>AI</span></div>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Volver a la App Principal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span> Guía de Sustentación & Visualización
+      </div>
+      <h1>Atlas Visual de Diagramas (Explicación ELI5)</h1>
+      <p>
+        Comprende cada una de las 8 gráficas y conceptos del proyecto de Cáncer de Mama como si tuvieras 5 años, con su interpretación clínica rigurosa y las respuestas exactas para defender tu proyecto.
+      </p>
+
+      <!-- Jump Pills -->
+      <div class="jump-pills">
+        <a href="#d1" class="jump-pill">1. Balance de Clases</a>
+        <a href="#d2" class="jump-pill">2. Histogramas y Curvas KDE</a>
+        <a href="#d3" class="jump-pill">3. Boxplots (Caja y Bigotes)</a>
+        <a href="#d4" class="jump-pill">4. Multicolinealidad (Heatmap)</a>
+        <a href="#d5" class="jump-pill">5. Curvas ROC (El Detective)</a>
+        <a href="#d6" class="jump-pill">6. Fiabilidad & Calibración</a>
+        <a href="#d7" class="jump-pill">7. Matriz de Confusión & Umbral</a>
+        <a href="#d8" class="jump-pill">8. Consenso Multi-Modelo</a>
+      </div>
+    </section>
+
+    <!-- DIAGRAM 1: Balance de Clases -->
+    <article id="d1" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>📊 1. Distribución de la Variable Objetivo (Balance de Clases)</h2>
+          <p>Sección 4 del Notebook — Proporción entre tumores benignos y malignos</p>
+        </div>
+        <span class="tag-section">00_eda_y_comparacion.ipynb #4</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Muestras Totales: 569 Biopsias</span>
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" onclick="switchClassView('donut')">Dona %</button>
+              <button class="ctrl-btn" onclick="switchClassView('bars')">Barras</button>
+            </div>
+          </div>
+
+          <div class="svg-container" id="chart-class-balance">
+            <!-- Dynamic SVG injected by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "La fiesta con 569 invitados"</strong>
+            Imagina una fiesta con 569 personas. 357 llevan camiseta verde (están sanos / Benignos) y 212 llevan camiseta roja (tienen cáncer / Malignos). Hay más gente con camiseta verde, pero los de rojo son un grupo bastante grande.
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 Cómo se interpreta</strong>
+            El dataset presenta un <strong>desbalance moderado</strong> (62.7 % Benigno vs 37.3 % Maligno, proporción 1.7 a 1). No es un desbalance extremo (como 99 % vs 1 % en fraudes bancarios).
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>⚠️ ¿Por qué importa para la IA?</strong>
+            Si el modelo fuera muy vago y dijera siempre "Benigno" sin mirar nada, ¡acertaría el 62.7 % de las veces! Por eso, <strong>el Accuracy es una trampa</strong>. Se requiere estratificar cada partición (`StratifiedKFold`) y evaluar con Sensibilidad y Brier Score.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 2: Histogramas y KDE (Verde vs Rojo) -->
+    <article id="d2" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>🏔️ 2. Histogramas y Curvas KDE (¿Por qué el Verde es más alto?)</h2>
+          <p>Sección 5.1 del Notebook — Densidad de probabilidad de variables clave</p>
+        </div>
+        <span class="tag-section">00_eda_y_comparacion.ipynb #5.1</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" onclick="switchKdeVar('radius')">Radio (radius_mean)</button>
+              <button class="ctrl-btn" onclick="switchKdeVar('area')">Área (area_mean)</button>
+              <button class="ctrl-btn" onclick="switchKdeVar('concave')">Concavidad</button>
+            </div>
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" id="btn-kde-density" onclick="toggleKdeMode(true)">stat="density"</button>
+              <button class="ctrl-btn" id="btn-kde-count" onclick="toggleKdeMode(false)">stat="count"</button>
+            </div>
+          </div>
+
+          <div class="svg-container" id="chart-kde">
+            <!-- Dynamic SVG injected by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "La plastilina mágica y la torre alta"</strong>
+            Imagina que le das a dos niños exactamente la misma bola de plastilina (100 gramos cada uno).
+            <br>• El niño verde (Benigno) amontona toda su plastilina en una base muy chiquita: <strong>¡la torre sube altísima!</strong>
+            <br>• El niño rojo (Maligno) desparrama su plastilina a lo largo de toda la mesa: <strong>la plastilina queda bajita y ancha</strong>.
+            <br><em>¡Ambos tienen la misma cantidad de plastilina (área = 1.0), pero el verde se ve más alto porque sus tumores son ordenados y de tamaño casi idéntico!</em>
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 Cómo se interpreta</strong>
+            El gráfico usa `stat="density"` y `common_norm=False`. Cada clase se normaliza a un área total de 1.0 de forma independiente. No mide recuento bruto de personas, sino <strong>concentración (baja varianza)</strong>.
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 Conclusión Médica</strong>
+            Donde las dos montañas no se tocan, la IA casi nunca se equivoca. Cuanto más separadas estén las curvas, mayor es el poder de esa variable para salvar vidas.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 3: Boxplots (Caja y Bigotes) -->
+    <article id="d3" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>📦 3. Boxplots por Clase (Cajas y Bigotes)</h2>
+          <p>Sección 5.2 del Notebook — Mediana, dispersión y casos atípicos</p>
+        </div>
+        <span class="tag-section">00_eda_y_comparacion.ipynb #5.2</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" onclick="switchBoxplotVar('radius')">Radio (Muy Separadas ⭐)</button>
+              <button class="ctrl-btn" onclick="switchBoxplotVar('smoothness')">Suavidad (Solapadas ⚠️)</button>
+            </div>
+          </div>
+
+          <div class="svg-container" id="chart-boxplot">
+            <!-- Dynamic SVG injected by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "La foto del colegio y el club del medio"</strong>
+            • <strong>La Caja:</strong> Es donde se sienta el 50% de los niños más normales del salón.<br>
+            • <strong>La Línea del medio:</strong> Es el niño que quedó exactamente en el centro.<br>
+            • <strong>Los Bigotes:</strong> Alcanzan a los niños más altos o bajos de lo normal.<br>
+            • <strong>Los Puntos sueltos que flotan:</strong> Son casos extremos (tumores rebeldes que crecieron salvajemente).
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 ¿Cajas separadas o solapadas?</strong>
+            <br>• <strong>Cajas a distinta altura (como el Radio):</strong> Si las cajas no se tocan, esa variable <strong>DECIDE MUCHO</strong>. Con solo medir el tamaño, casi sabes si es cáncer.
+            <br>• <strong>Cajas a la misma altura (como la Suavidad):</strong> Se solapan totalmente. Esa variable por sí sola <strong>NO APORTA CASI NADA</strong> para diferenciar sano de enfermo.
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 Por qué hay puntos sueltos en el rojo</strong>
+            El cáncer es crecimiento celular anárquico. Mientras los benignos frenan su tamaño, los malignos pueden convertirse en masas gigantescas que rompen la escala.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 4: Multicolinealidad -->
+    <article id="d4" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>🔥 4. Matriz de Correlación (Multicolinealidad)</h2>
+          <p>Sección 5.3 del Notebook — Relaciones entre variables del núcleo</p>
+        </div>
+        <span class="tag-section">00_eda_y_comparacion.ipynb #5.3</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Pasa el cursor por las celdas para ver el valor exacto</span>
+          </div>
+
+          <div class="svg-container" id="chart-heatmap">
+            <!-- Heatmap injected by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "Los hermanos gemelos chismosos"</strong>
+            Imagina que tienes tres amigos que son trillizos idénticos: Radio, Perímetro y Área. Si le preguntas al Radio cómo es el tumor, te dice: "¡Es grande!". Si le preguntas al Perímetro o al Área, ¡te dicen exactamente lo mismo con un 99 % de coincidencia!<br>
+            <em>No necesitas que tres personas te cuenten el mismo secreto tres veces.</em>
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 Cómo se interpreta</strong>
+            Los cuadros rojos intensos tienen correlación cercana a <strong>+1.00</strong>. Significa redundancia de información (multicolinealidad).
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 Por qué importa para la IA</strong>
+            La multicolinealidad vuelve inestables los pesos de una regresión logística simple. Por eso, en el proyecto se usó **regularización L1 y L2** y **StandardScaler** para atenuar este efecto y evitar que el modelo se vuelva loco con variables redundantes.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 5: Curvas ROC -->
+    <article id="d5" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>📈 5. Curvas ROC Superpuestas (El Examen del Detective)</h2>
+          <p>Sección 7 del Notebook y ModelMetrics.jsx — Capacidad de discriminación de los 3 modelos</p>
+        </div>
+        <span class="tag-section">ModelMetrics.jsx / Benchmark</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Desempeño en Test Independiente (114 biopsias)</span>
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" id="btn-roc-svm" onclick="toggleRocModel('svm')">SVM (0.996)</button>
+              <button class="ctrl-btn active" id="btn-roc-lr" onclick="toggleRocModel('lr')">Reg. Logística (0.996)</button>
+              <button class="ctrl-btn active" id="btn-roc-poly" onclick="toggleRocModel('poly')">Polinomial (0.994)</button>
+            </div>
+          </div>
+
+          <div class="svg-container" id="chart-roc">
+            <!-- ROC curve injected by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "El detective perfecto vs lanzar una moneda"</strong>
+            • <strong>La línea diagonal negra punteada (AUC = 0.5):</strong> Es una persona adivinando tirando una moneda al aire (50 % de acierto). No sirve para nada.<br>
+            • <strong>La esquina superior izquierda:</strong> Es el detective perfecto del mundo: atrapa al 100 % de los ladrones sin meter a la cárcel a ningún inocente.<br>
+            • <strong>Nuestras curvas de colores (AUC = 0.996):</strong> Están prácticamente pegadas al techo y a la pared izquierda. ¡Nuestros modelos son detectives casi infalibles!
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 Cómo se interpreta</strong>
+            El AUC (Área Bajo la Curva) de <strong>0.996</strong> significa que si tomas al azar una paciente con cáncer y una sana, el modelo asignará una probabilidad más alta a la enferma el <strong>99.6 % de las veces</strong>.
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 ¿Depende del umbral?</strong>
+            <strong>No.</strong> La curva ROC evalúa el modelo en TODOS los umbrales posibles desde 0.0 hasta 1.0. Mide la habilidad intrínseca del algoritmo para ordenar a los pacientes.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 6: Curva de Fiabilidad / Calibración -->
+    <article id="d6" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>🎯 6. Diagrama de Fiabilidad (Calibración de Probabilidades)</h2>
+          <p>ml/evaluation.py — reliability_curve() y ECE</p>
+        </div>
+        <span class="tag-section">ml/evaluation.py:L35-L50</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Diagonal = Calibración Perfecta</span>
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" id="btn-cal-calibrated" onclick="switchCalibView(true)">SVM Calibrado (Platt)</button>
+              <button class="ctrl-btn" id="btn-cal-uncalibrated" onclick="switchCalibView(false)">Modelo Mal Calibrado</button>
+            </div>
+          </div>
+
+          <div class="svg-container" id="chart-calib">
+            <!-- Calibration curve injected by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "El meteorólogo honesto"</strong>
+            Imagina un meteorólogo en la televisión:<br>
+            • Si dice que mañana hay un 80 % de probabilidad de lluvia, tú esperas que de cada 10 días parecidos, en 8 llueva.<br>
+            • Si dice 80 % y nunca llueve, es un pésimo meteorólogo aunque acierte a veces.<br>
+            <em>Un modelo bien calibrado no miente: si te dice 85 % de riesgo de cáncer, de cada 100 mujeres exactamente 85 tienen cáncer comprobado.</em>
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 Cómo se interpreta</strong>
+            La línea diagonal gris representa la verdad perfecta ($Y = X$). Cada punto azul es un grupo de pacientes. Cuanto más cerca estén los puntos de la diagonal, más honesto es el modelo (menor ECE).
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 El Escalado de Platt</strong>
+            El SVM original no produce probabilidades. Usamos `CalibratedClassifierCV(..., method="sigmoid", cv=5)` para que sus puntos cayeran justo en la diagonal perfecta, logrando un ECE de apenas **0.019 (menos del 2% de error)**.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 7: Matriz de Confusión y Umbral Clínico -->
+    <article id="d7" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>🎯 7. Matriz de Confusión y Umbral Clínico (Threshold Moving)</h2>
+          <p>ml/train.py:L58 y inference.py — Reducción de falsos negativos en test</p>
+        </div>
+        <span class="tag-section">ml/evaluation.py:L108-L120</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Cambia el umbral para ver el impacto:</span>
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" id="btn-thresh-opt" onclick="setThresholdMode('clinical')">Umbral Clínico (0.243) ⭐</button>
+              <button class="ctrl-btn" id="btn-thresh-std" onclick="setThresholdMode('standard')">Umbral Estándar (0.500) ⚠️</button>
+            </div>
+          </div>
+
+          <table class="cm-table">
+            <thead>
+              <tr>
+                <th class="cm-header" style="background: transparent; border: none;"></th>
+                <th class="cm-header" colspan="2">Diagnóstico Predicho por la IA</th>
+              </tr>
+              <tr>
+                <th class="cm-header">Realidad Histológica</th>
+                <th class="cm-header" style="color: #34d399;">Predicho Benigno</th>
+                <th class="cm-header" style="color: #f43f5e;">Predicho Maligno</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cm-header">Real Benigno (72)</td>
+                <td class="cm-cell-tn" id="cm-tn">71<span class="cm-sub">Verdaderos Negativos (TN)</span></td>
+                <td class="cm-cell-fp" id="cm-fp">1<span class="cm-sub">Falsos Positivos (FP)</span></td>
+              </tr>
+              <tr>
+                <td class="cm-header">Real Maligno (42)</td>
+                <td class="cm-cell-fn" id="cm-fn">1<span class="cm-sub">Falso Negativo (FN) ⚠️</span></td>
+                <td class="cm-cell-tp" id="cm-tp">41<span class="cm-sub">Verdaderos Positivos (TP)</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 18px; padding: 12px; background: var(--surface); border-radius: var(--radius-sm); border: 1px solid var(--surface-border); font-size: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span>Sensibilidad (Recall):</span>
+              <strong id="metric-recall" style="color: #34d399;">97.6 % (41 / 42)</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Especificidad:</span>
+              <strong id="metric-spec" style="color: #38bdf8;">98.6 % (71 / 72)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "La red de pescar peces peligrosos"</strong>
+            • <strong>Verdaderos Positivos (41):</strong> Peces venenosos atrapados en la red.<br>
+            • <strong>Verdaderos Negativos (71):</strong> Peces sanos devueltos al agua.<br>
+            • <strong>Falso Positivo (1):</strong> Un pez sano que asustó al pescador pero se comprobó que no hacía daño.<br>
+            • <strong>Falso Negativo (1):</strong> ¡El pez peligroso que se escapó de la red! <em>(El error más peligroso).</em>
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 ¿Qué pasa al cambiar de 0.50 a 0.243?</strong>
+            Con 0.500 se nos escapaban <strong>2 mujeres con cáncer</strong>. Al bajar el umbral a 0.243, la red se vuelve más fina: atrapamos a una paciente más que tenía cáncer, reduciendo los errores mortales a <strong>1 solo caso</strong>.
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 Por qué se justifica el cambio</strong>
+            En medicina oncológica, salvar a una paciente con cáncer justifica plenamente que una paciente sana de más deba hacerse una ecografía de control.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DIAGRAM 8: La Junta Médica (Consenso) -->
+    <article id="d8" class="diagram-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>👨‍⚕️ 8. La Junta Médica (Consenso Multi-Modelo)</h2>
+          <p>backend/app/inference.py — Sistema de seguridad de 3 votos</p>
+        </div>
+        <span class="tag-section">inference.py:L80-L100</span>
+      </div>
+
+      <div class="diagram-grid">
+        <div class="visual-panel">
+          <div class="visual-controls">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Simulador de Casos en Vivo:</span>
+            <div class="control-btn-group">
+              <button class="ctrl-btn active" onclick="simulateConsensus('unanimous_benign')">Caso Típico Benigno</button>
+              <button class="ctrl-btn" onclick="simulateConsensus('borderline')">Caso Límite (Discrepancia)</button>
+              <button class="ctrl-btn" onclick="simulateConsensus('unanimous_malignant')">Caso Típico Maligno</button>
+            </div>
+          </div>
+
+          <div id="consensus-visual" style="display: flex; flex-direction: column; gap: 12px; padding: 10px 0;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="callout callout-eli5">
+            <strong>👶 Explicación ELI5: "Tres doctores consultando el mismo caso"</strong>
+            En vez de confiar la vida del paciente a un solo robot, tenemos una <strong>junta de tres especialistas</strong>:<br>
+            1. El Dr. Líneas Rectas (Regresión Logística).<br>
+            2. El Dr. Curvas Suaves (SVM - El jefe de la junta).<br>
+            3. El Dr. Interacciones (Regresión Polinomial).<br>
+            <em>Si los tres dicen "Benigno", puedes dormir tranquilo. Si uno duda, la pantalla se pone en ámbar y te dice: ¡Cuidado, caso difícil!</em>
+          </div>
+
+          <div class="callout callout-how-to">
+            <strong>🔍 Cómo se interpreta</strong>
+            • <strong>Unanimidad (3/3):</strong> Certeza diagnóstica alta.<br>
+            • <strong>Discrepancia (2 vs 1):</strong> Incertidumbre diagnóstica. La muestra está cerca de la frontera de decisión.<br>
+            • <strong>Voto de Calidad:</strong> Ante la duda, el modelo con menor Brier Score (`SVM` a 0.243) tiene la decisión final.
+          </div>
+
+          <div class="callout callout-why-matters">
+            <strong>💡 Valor para el Médico</strong>
+            La IA no reemplaza al patólogo; le muestra el grado de duda y le ayuda a decidir si ordenar una segunda biopsia confirmatoria.
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>OncoPath AI — Plataforma de Clasificación y Calibración de Biopsias FNA (Wisconsin Diagnostic Breast Cancer)</p>
+      <p style="margin-top: 6px; font-size: 12px; opacity: 0.7;">Desarrollado con FastAPI, React, Vite, Tailwind CSS y Scikit-Learn</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- DIAGRAM 1: Balance de Clases ---
+    function switchClassView(mode) {
+      document.querySelectorAll('#d1 .ctrl-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      const container = document.getElementById('chart-class-balance');
+
+      if (mode === 'donut') {
+        container.innerHTML = `
+          <svg viewBox="0 0 300 240">
+            <circle cx="150" cy="110" r="75" fill="none" stroke="#232d42" stroke-width="26"/>
+            <!-- Benign arc: 62.7% of 471 = ~295 -->
+            <circle cx="150" cy="110" r="75" fill="none" stroke="#10b981" stroke-width="26"
+              stroke-dasharray="295 471" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+            <!-- Malignant arc: 37.3% of 471 = ~176 -->
+            <circle cx="150" cy="110" r="75" fill="none" stroke="#f43f5e" stroke-width="26"
+              stroke-dasharray="176 471" stroke-dashoffset="-295" transform="rotate(-90 150 110)"/>
+            
+            <text x="150" y="105" text-anchor="middle" fill="#f1f5f9" font-size="20" font-weight="800">569</text>
+            <text x="150" y="125" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">BIOPSIAS</text>
+
+            <!-- Legend -->
+            <rect x="50" y="210" width="12" height="12" rx="3" fill="#10b981"/>
+            <text x="68" y="220" fill="#f1f5f9" font-size="12" font-weight="600">Benignas: 357 (62.7%)</text>
+
+            <rect x="180" y="210" width="12" height="12" rx="3" fill="#f43f5e"/>
+            <text x="198" y="220" fill="#f1f5f9" font-size="12" font-weight="600">Malignas: 212 (37.3%)</text>
+          </svg>
+        `;
+      } else {
+        container.innerHTML = `
+          <svg viewBox="0 0 340 240">
+            <!-- Grid lines -->
+            <line x1="50" y1="180" x2="310" y2="180" stroke="#232d42" stroke-width="1"/>
+            <line x1="50" y1="110" x2="310" y2="110" stroke="#232d42" stroke-dasharray="4" stroke-width="1"/>
+            <line x1="50" y1="40" x2="310" y2="40" stroke="#232d42" stroke-dasharray="4" stroke-width="1"/>
+            
+            <text x="40" y="184" text-anchor="end" fill="#64748b" font-size="10">0</text>
+            <text x="40" y="114" text-anchor="end" fill="#64748b" font-size="10">200</text>
+            <text x="40" y="44" text-anchor="end" fill="#64748b" font-size="10">400</text>
+
+            <!-- Bar Benign -->
+            <rect x="90" y="55" width="60" height="125" rx="6" fill="#10b981"/>
+            <text x="120" y="45" text-anchor="middle" fill="#10b981" font-size="13" font-weight="800">357</text>
+            <text x="120" y="200" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Benigno (B)</text>
+            <text x="120" y="216" text-anchor="middle" fill="#64748b" font-size="10">62.7%</text>
+
+            <!-- Bar Malignant -->
+            <rect x="200" y="106" width="60" height="74" rx="6" fill="#f43f5e"/>
+            <text x="230" y="96" text-anchor="middle" fill="#f43f5e" font-size="13" font-weight="800">212</text>
+            <text x="230" y="200" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Maligno (M)</text>
+            <text x="230" y="216" text-anchor="middle" fill="#64748b" font-size="10">37.3%</text>
+          </svg>
+        `;
+      }
+    }
+
+    // --- DIAGRAM 2: Histogramas y KDE ---
+    let currentKdeVar = 'radius';
+    let isDensityMode = true;
+
+    function switchKdeVar(v) {
+      currentKdeVar = v;
+      event.target.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      renderKde();
+    }
+
+    function toggleKdeMode(density) {
+      isDensityMode = density;
+      document.getElementById('btn-kde-density').classList.toggle('active', density);
+      document.getElementById('btn-kde-count').classList.toggle('active', !density);
+      renderKde();
+    }
+
+    function renderKde() {
+      const c = document.getElementById('chart-kde');
+      const benHeight = isDensityMode ? 140 : 130;
+      const malHeight = isDensityMode ? 65 : 85;
+
+      c.innerHTML = `
+        <svg viewBox="0 0 380 240">
+          <line x1="40" y1="200" x2="350" y2="200" stroke="#334155" stroke-width="1.5"/>
+          <line x1="40" y1="30" x2="40" y2="200" stroke="#334155" stroke-width="1.5"/>
+
+          <text x="20" y="25" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">${isDensityMode ? 'Densidad (Área=1)' : 'Recuento Muestras'}</text>
+          <text x="350" y="218" text-anchor="end" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">Valor ${currentKdeVar}_mean →</text>
+
+          <!-- Benign Distribution (Green) -->
+          <!-- Bell curve centered at ~110, narrow -->
+          <path d="M 50 200 Q 110 ${200 - benHeight * 1.3} 170 200 Z" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="2.5"/>
+          
+          <!-- Malignant Distribution (Red) -->
+          <!-- Bell curve centered at ~230, wide and dispersed -->
+          <path d="M 130 200 Q 230 ${200 - malHeight * 1.3} 340 200 Z" fill="rgba(244, 63, 94, 0.25)" stroke="#f43f5e" stroke-width="2.5"/>
+
+          <!-- Label peaks -->
+          <text x="110" y="${190 - benHeight * 1.3}" text-anchor="middle" fill="#10b981" font-size="11" font-weight="800">
+            ${isDensityMode ? 'Pico Alto (Baja Dispersión)' : 'Benigno (357)'}
+          </text>
+          <text x="235" y="${190 - malHeight * 1.3}" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="800">
+            ${isDensityMode ? 'Pico Bajo (Alta Dispersión)' : 'Maligno (212)'}
+          </text>
+
+          <!-- Overlap indicator -->
+          <line x1="145" y1="170" x2="145" y2="200" stroke="#f59e0b" stroke-dasharray="3" stroke-width="1.5"/>
+          <text x="145" y="162" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Zona de Solape</text>
+        </svg>
+      `;
+    }
+
+    // --- DIAGRAM 3: Boxplots ---
+    let currentBoxVar = 'radius';
+    function switchBoxplotVar(v) {
+      currentBoxVar = v;
+      event.target.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      renderBoxplot();
+    }
+
+    function renderBoxplot() {
+      const c = document.getElementById('chart-boxplot');
+      const isRadius = currentBoxVar === 'radius';
+
+      if (isRadius) {
+        c.innerHTML = `
+          <svg viewBox="0 0 360 240">
+            <line x1="50" y1="210" x2="320" y2="210" stroke="#334155" stroke-width="1.5"/>
+            <line x1="50" y1="20" x2="50" y2="210" stroke="#334155" stroke-width="1.5"/>
+
+            <text x="25" y="20" fill="#94a3b8" font-size="10">Radio →</text>
+
+            <!-- Benign Boxplot (Low down) -->
+            <!-- Whiskers -->
+            <line x1="110" y1="185" x2="110" y2="135" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="95" y1="185" x2="125" y2="185" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="95" y1="135" x2="125" y2="135" stroke="#10b981" stroke-width="1.5"/>
+            <!-- Box -->
+            <rect x="85" y="145" width="50" height="30" rx="3" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+            <!-- Median line -->
+            <line x1="85" y1="160" x2="135" y2="160" stroke="#fff" stroke-width="2.5"/>
+            <text x="110" y="226" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Benigno (Verde)</text>
+            <text x="110" y="164" text-anchor="end" fill="#fff" font-size="10" dx="-4">Mediana: 12.1 µm</text>
+
+            <!-- Malignant Boxplot (Way up high) -->
+            <!-- Whiskers -->
+            <line x1="240" y1="120" x2="240" y2="40" stroke="#f43f5e" stroke-width="1.5"/>
+            <line x1="225" y1="120" x2="255" y2="120" stroke="#f43f5e" stroke-width="1.5"/>
+            <line x1="225" y1="40" x2="255" y2="40" stroke="#f43f5e" stroke-width="1.5"/>
+            <!-- Box -->
+            <rect x="215" y="65" width="50" height="40" rx="3" fill="rgba(244, 63, 94, 0.2)" stroke="#f43f5e" stroke-width="2"/>
+            <!-- Median line -->
+            <line x1="215" y1="85" x2="265" y2="85" stroke="#fff" stroke-width="2.5"/>
+            <!-- Outliers dots -->
+            <circle cx="240" cy="25" r="3.5" fill="#f43f5e"/>
+            <circle cx="240" cy="18" r="3.5" fill="#f43f5e"/>
+            <text x="248" y="22" fill="#fda4af" font-size="9">Tumores gigantes (Outliers)</text>
+
+            <text x="240" y="226" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="700">Maligno (Rojo)</text>
+            <text x="240" y="89" text-anchor="end" fill="#fff" font-size="10" dx="-4">Mediana: 17.3 µm</text>
+
+            <!-- Gap arrow -->
+            <line x1="175" y1="130" x2="175" y2="105" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="175" y="120" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="800">¡Gran Separación!</text>
+          </svg>
+        `;
+      } else {
+        c.innerHTML = `
+          <svg viewBox="0 0 360 240">
+            <line x1="50" y1="210" x2="320" y2="210" stroke="#334155" stroke-width="1.5"/>
+            <line x1="50" y1="20" x2="50" y2="210" stroke="#334155" stroke-width="1.5"/>
+
+            <text x="25" y="20" fill="#94a3b8" font-size="10">Suavidad →</text>
+
+            <!-- Benign Boxplot -->
+            <line x1="110" y1="160" x2="110" y2="80" stroke="#10b981" stroke-width="1.5"/>
+            <rect x="85" y="105" width="50" height="35" rx="3" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+            <line x1="85" y1="122" x2="135" y2="122" stroke="#fff" stroke-width="2.5"/>
+            <text x="110" y="226" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Benigno</text>
+
+            <!-- Malignant Boxplot (Overlapping at almost identical height) -->
+            <line x1="240" y1="150" x2="240" y2="70" stroke="#f43f5e" stroke-width="1.5"/>
+            <rect x="215" y="95" width="50" height="35" rx="3" fill="rgba(244, 63, 94, 0.2)" stroke="#f43f5e" stroke-width="2"/>
+            <line x1="215" y1="112" x2="265" y2="112" stroke="#fff" stroke-width="2.5"/>
+            <text x="240" y="226" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="700">Maligno</text>
+
+            <!-- Overlap indicator -->
+            <rect x="75" y="95" width="200" height="45" fill="rgba(245, 158, 11, 0.1)" stroke="#f59e0b" stroke-dasharray="4" stroke-width="1.5" rx="4"/>
+            <text x="175" y="122" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800">⚠️ Solapamiento Total</text>
+            <text x="175" y="136" text-anchor="middle" fill="#94a3b8" font-size="9">Aporta poco valor por sí sola</text>
+          </svg>
+        `;
+      }
+    }
+
+    // --- DIAGRAM 4: Heatmap ---
+    function renderHeatmap() {
+      const c = document.getElementById('chart-heatmap');
+      const feats = ['radio', 'perímetro', 'área', 'concav.', 'suavidad'];
+      const matrix = [
+        [1.00, 0.99, 0.98, 0.67, 0.17],
+        [0.99, 1.00, 0.98, 0.71, 0.20],
+        [0.98, 0.98, 1.00, 0.68, 0.18],
+        [0.67, 0.71, 0.68, 1.00, 0.52],
+        [0.17, 0.20, 0.18, 0.52, 1.00],
+      ];
+
+      let svg = `<svg viewBox="0 0 350 250">`;
+      const size = 38;
+      const offX = 90;
+      const offY = 40;
+
+      for (let i = 0; i < feats.length; i++) {
+        svg += `<text x="${offX - 8}" y="${offY + i * size + 24}" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600">${feats[i]}</text>`;
+        svg += `<text x="${offX + i * size + size/2}" y="${offY - 8}" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">${feats[i]}</text>`;
+
+        for (let j = 0; j < feats.length; j++) {
+          const val = matrix[i][j];
+          let color = 'rgba(244, 63, 94, ' + (val * 0.85) + ')';
+          if (val < 0.3) color = 'rgba(35, 45, 66, 0.8)';
+          else if (val < 0.7) color = 'rgba(245, 158, 11, ' + (val * 0.7) + ')';
+
+          svg += `
+            <rect x="${offX + j * size}" y="${offY + i * size}" width="${size - 2}" height="${size - 2}" rx="4" fill="${color}">
+              <title>${feats[i]} vs ${feats[j]}: r = ${val.toFixed(2)}</title>
+            </rect>
+            <text x="${offX + j * size + size/2}" y="${offY + i * size + size/2 + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">
+              ${val.toFixed(2)}
+            </text>
+          `;
+        }
+      }
+      svg += `</svg>`;
+      c.innerHTML = svg;
+    }
+
+    // --- DIAGRAM 5: Curvas ROC ---
+    const rocStates = { svm: true, lr: true, poly: true };
+    function toggleRocModel(m) {
+      rocStates[m] = !rocStates[m];
+      document.getElementById('btn-roc-' + m).classList.toggle('active', rocStates[m]);
+      renderRoc();
+    }
+
+    function renderRoc() {
+      const c = document.getElementById('chart-roc');
+      let curves = '';
+
+      if (rocStates.svm) {
+        // Red curve sticking tight to corner (AUC=0.996)
+        curves += `<path d="M 50 200 L 52 42 L 320 40" fill="none" stroke="#f43f5e" stroke-width="3"/>`;
+      }
+      if (rocStates.lr) {
+        // Emerald curve right on top of it (AUC=0.996)
+        curves += `<path d="M 50 200 L 54 44 L 320 40" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>`;
+      }
+      if (rocStates.poly) {
+        // Indigo curve slightly below (AUC=0.994)
+        curves += `<path d="M 50 200 L 58 48 L 320 40" fill="none" stroke="#6366f1" stroke-width="2"/>`;
+      }
+
+      c.innerHTML = `
+        <svg viewBox="0 0 360 240">
+          <line x1="50" y1="200" x2="320" y2="200" stroke="#334155" stroke-width="1.5"/>
+          <line x1="50" y1="40" x2="50" y2="200" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Diagonal luck 50/50 -->
+          <line x1="50" y1="200" x2="320" y2="40" stroke="#475569" stroke-dasharray="4" stroke-width="1.5"/>
+          <text x="185" y="130" transform="rotate(-31 185 130)" fill="#64748b" font-size="9">Azar (Moneda al aire, AUC = 0.50)</text>
+
+          <text x="25" y="35" fill="#94a3b8" font-size="10">Sensibilidad (1.0)</text>
+          <text x="185" y="218" text-anchor="middle" fill="#94a3b8" font-size="10">1 - Especificidad (Falsos Positivos) →</text>
+
+          ${curves}
+
+          <!-- Corner target point -->
+          <circle cx="50" cy="40" r="4" fill="#38bdf8"/>
+          <text x="60" y="36" fill="#38bdf8" font-size="10" font-weight="700">El Detective Infalible (0, 1)</text>
+        </svg>
+      `;
+    }
+
+    // --- DIAGRAM 6: Calibración ---
+    function switchCalibView(isCalibrated) {
+      document.getElementById('btn-cal-calibrated').classList.toggle('active', isCalibrated);
+      document.getElementById('btn-cal-uncalibrated').classList.toggle('active', !isCalibrated);
+      const c = document.getElementById('chart-calib');
+
+      if (isCalibrated) {
+        c.innerHTML = `
+          <svg viewBox="0 0 340 240">
+            <line x1="50" y1="200" x2="290" y2="200" stroke="#334155" stroke-width="1.5"/>
+            <line x1="50" y1="40" x2="50" y2="200" stroke="#334155" stroke-width="1.5"/>
+
+            <!-- Perfect diagonal -->
+            <line x1="50" y1="200" x2="290" y2="40" stroke="#64748b" stroke-dasharray="4" stroke-width="1.5"/>
+            <text x="180" y="115" transform="rotate(-34 180 115)" fill="#94a3b8" font-size="9">Calibración Perfecta (Y = X)</text>
+
+            <!-- Line connecting bins -->
+            <polyline points="50,200 80,182 130,147 190,105 240,73 290,42" fill="none" stroke="#10b981" stroke-width="2.5"/>
+
+            <!-- Bins dots right on the diagonal -->
+            <circle cx="80" cy="182" r="5" fill="#10b981"/>
+            <circle cx="130" cy="147" r="5" fill="#10b981"/>
+            <circle cx="190" cy="105" r="5" fill="#10b981"/>
+            <circle cx="240" cy="73" r="5" fill="#10b981"/>
+            <circle cx="290" cy="42" r="5" fill="#10b981"/>
+
+            <text x="25" y="35" fill="#94a3b8" font-size="10">Frecuencia Real</text>
+            <text x="170" y="218" text-anchor="middle" fill="#94a3b8" font-size="10">Probabilidad Predicha →</text>
+            <text x="170" y="60" text-anchor="middle" fill="#10b981" font-size="12" font-weight="800">ECE = 0.019 (Error < 2%)</text>
+          </svg>
+        `;
+      } else {
+        c.innerHTML = `
+          <svg viewBox="0 0 340 240">
+            <line x1="50" y1="200" x2="290" y2="200" stroke="#334155" stroke-width="1.5"/>
+            <line x1="50" y1="40" x2="50" y2="200" stroke="#334155" stroke-width="1.5"/>
+            <line x1="50" y1="200" x2="290" y2="40" stroke="#64748b" stroke-dasharray="4" stroke-width="1.5"/>
+
+            <!-- S-shaped uncalibrated curve -->
+            <polyline points="50,200 100,195 160,175 220,70 290,40" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+            <circle cx="100" cy="195" r="5" fill="#f43f5e"/>
+            <circle cx="160" cy="175" r="5" fill="#f43f5e"/>
+            <circle cx="220" cy="70" r="5" fill="#f43f5e"/>
+            <circle cx="290" cy="40" r="5" fill="#f43f5e"/>
+
+            <text x="25" y="35" fill="#94a3b8" font-size="10">Frecuencia Real</text>
+            <text x="170" y="218" text-anchor="middle" fill="#94a3b8" font-size="10">Probabilidad Predicha →</text>
+            <text x="170" y="60" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="800">Sobreconfiado / Mal Calibrado (ECE > 0.08)</text>
+          </svg>
+        `;
+      }
+    }
+
+    // --- DIAGRAM 7: Matriz de Confusión ---
+    function setThresholdMode(mode) {
+      document.getElementById('btn-thresh-opt').classList.toggle('active', mode === 'clinical');
+      document.getElementById('btn-thresh-std').classList.toggle('active', mode === 'standard');
+
+      const tn = document.getElementById('cm-tn');
+      const fp = document.getElementById('cm-fp');
+      const fn = document.getElementById('cm-fn');
+      const tp = document.getElementById('cm-tp');
+      const rec = document.getElementById('metric-recall');
+      const spe = document.getElementById('metric-spec');
+
+      if (mode === 'clinical') {
+        // Optimal threshold 0.243
+        tn.innerHTML = '71<span class="cm-sub">Verdaderos Negativos (TN)</span>';
+        fp.innerHTML = '1<span class="cm-sub">Falsos Positivos (FP)</span>';
+        fn.innerHTML = '1<span class="cm-sub">Falso Negativo (FN) 🟢 (Salvada)</span>';
+        fn.style.color = '#34d399';
+        tp.innerHTML = '41<span class="cm-sub">Verdaderos Positivos (TP)</span>';
+        rec.textContent = '97.6 % (41 / 42)';
+        spe.textContent = '98.6 % (71 / 72)';
+      } else {
+        // Standard threshold 0.500
+        tn.innerHTML = '72<span class="cm-sub">Verdaderos Negativos (TN)</span>';
+        fp.innerHTML = '0<span class="cm-sub">Falsos Positivos (FP)</span>';
+        fn.innerHTML = '2<span class="cm-sub">Falsos Negativos (FN) ⚠️ (2 omitidas)</span>';
+        fn.style.color = '#f43f5e';
+        tp.innerHTML = '40<span class="cm-sub">Verdaderos Positivos (TP)</span>';
+        rec.textContent = '95.2 % (40 / 42)';
+        spe.textContent = '100.0 % (72 / 72)';
+      }
+    }
+
+    // --- DIAGRAM 8: Consenso ---
+    function simulateConsensus(type) {
+      document.querySelectorAll('#d8 .ctrl-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const container = document.getElementById('consensus-visual');
+      if (type === 'unanimous_benign') {
+        container.innerHTML = `
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #34d399; font-size: 13px;">SVM (RBF)</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 5.2% (Umbral: 24.3%)</p>
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">BENIGNO</span>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #34d399; font-size: 13px;">Regresión Logística</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 3.8% (Umbral: 15.4%)</p>
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">BENIGNO</span>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #34d399; font-size: 13px;">Regresión Polinomial</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 6.1% (Umbral: 16.4%)</p>
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">BENIGNO</span>
+          </div>
+
+          <div style="margin-top: 6px; text-align: center; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; border-radius: var(--radius-sm); padding: 10px;">
+            <strong style="color: #34d399; font-size: 13px;">✅ Consenso Unánime: 3 de 3 votos Benigno</strong>
+            <p style="font-size: 11px; color: #a7f3d0; margin-top: 2px;">Certeza diagnóstica muy alta. Riesgo bajo.</p>
+          </div>
+        `;
+      } else if (type === 'borderline') {
+        container.innerHTML = `
+          <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #f43f5e; font-size: 13px;">SVM (RBF) ⭐ Modelo Principal</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 26.5% (Supera umbral 24.3%)</p>
+            </div>
+            <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">MALIGNO</span>
+          </div>
+
+          <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #f43f5e; font-size: 13px;">Regresión Logística</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 18.2% (Supera umbral 15.4%)</p>
+            </div>
+            <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">MALIGNO</span>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #34d399; font-size: 13px;">Regresión Polinomial</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 12.0% (Bajo umbral 16.4%)</p>
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">BENIGNO</span>
+          </div>
+
+          <div style="margin-top: 6px; text-align: center; background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; border-radius: var(--radius-sm); padding: 10px;">
+            <strong style="color: #fbbf24; font-size: 13px;">⚠️ Discrepancia: 2 votos Maligno vs 1 Benigno</strong>
+            <p style="font-size: 11px; color: #fde68a; margin-top: 2px;">Incertidumbre en frontera. Voto dirimente de SVM: <strong>Maligno</strong> (requiere biopsia adicional).</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #f43f5e; font-size: 13px;">SVM (RBF)</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 98.4% (Umbral: 24.3%)</p>
+            </div>
+            <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">MALIGNO</span>
+          </div>
+
+          <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #f43f5e; font-size: 13px;">Regresión Logística</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 99.1% (Umbral: 15.4%)</p>
+            </div>
+            <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">MALIGNO</span>
+          </div>
+
+          <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-weight: 700; color: #f43f5e; font-size: 13px;">Regresión Polinomial</span>
+              <p style="font-size: 11px; color: var(--text-muted);">Probabilidad: 96.5% (Umbral: 16.4%)</p>
+            </div>
+            <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">MALIGNO</span>
+          </div>
+
+          <div style="margin-top: 6px; text-align: center; background: rgba(244, 63, 94, 0.2); border: 1px solid #f43f5e; border-radius: var(--radius-sm); padding: 10px;">
+            <strong style="color: #fb7185; font-size: 13px;">🚨 Consenso Unánime: 3 de 3 votos Maligno</strong>
+            <p style="font-size: 11px; color: #fecdd3; margin-top: 2px;">Alta sospecha oncológica. Prioridad médica inmediata.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize all diagrams on load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchClassView('donut');
+      renderKde();
+      renderBoxplot();
+      renderHeatmap();
+      renderRoc();
+      switchCalibView(true);
+      simulateConsensus('unanimous_benign');
+    });
+  </script>
+</body>
+</html>

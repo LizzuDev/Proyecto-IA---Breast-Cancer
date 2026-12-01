@@ -1,0 +1,3 @@
+# Dependencias del pipeline de red neuronal (paralelo a ml/requirements.txt).
+-r ../requirements.txt
+tensorflow==2.21.0
