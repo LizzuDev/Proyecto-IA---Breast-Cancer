@@ -1,0 +1,64 @@
+{
+  "tensorflow_version": "2.21.0",
+  "threshold": 0.5,
+  "selection_rule": "validation recall, then F1, then ROC AUC",
+  "models": {
+    "mlp_2_capas_32_16": {
+      "n_features": 30,
+      "n_train": 364,
+      "n_validation": 91,
+      "n_test": 114,
+      "parameters": 1537,
+      "epochs_ran": 35,
+      "best_epoch": 20,
+      "validation_loss": 0.07829396426677704,
+      "validation": {
+        "accuracy": 0.967032967032967,
+        "precision": 0.9428571428571428,
+        "recall": 0.9705882352941176,
+        "f1": 0.9565217391304348,
+        "roc_auc": 0.9943240454076367,
+        "brier": 0.02275935187935829,
+        "tn": 55,
+        "fp": 2,
+        "fn": 1,
+        "tp": 33
+      }
+    },
+    "mlp_v1_1capa_16u_drop02_l2": {
+      "n_features": 21,
+      "n_train": 364,
+      "n_validation": 91,
+      "n_test": 114,
+      "parameters": 369,
+      "epochs_ran": 119,
+      "best_epoch": 104,
+      "validation_loss": 0.07657867670059204,
+      "validation": {
+        "accuracy": 0.989010989010989,
+        "precision": 1.0,
+        "recall": 0.9705882352941176,
+        "f1": 0.9850746268656716,
+        "roc_auc": 0.9963880288957689,
+        "brier": 0.014359598979353905,
+        "tn": 57,
+        "fp": 0,
+        "fn": 1,
+        "tp": 33
+      }
+    }
+  },
+  "selected_model": "mlp_v1_1capa_16u_drop02_l2",
+  "selected_model_test": {
+    "accuracy": 0.9824561403508771,
+    "precision": 1.0,
+    "recall": 0.9523809523809523,
+    "f1": 0.975609756097561,
+    "roc_auc": 0.9937169312169313,
+    "brier": 0.022569285705685616,
+    "tn": 72,
+    "fp": 0,
+    "fn": 2,
+    "tp": 40
+  }
+}
